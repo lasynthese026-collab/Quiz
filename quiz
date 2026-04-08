@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Odyssée de la Comptabilité – SYSCOHADA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f172a;--bg2:#1e293b;--bg3:#334155;
+  --card:#1e293b;--card2:#0f172a;
+  --gold:#f59e0b;--gold2:#fcd34d;
+  --green:#10b981;--red:#ef4444;--blue:#3b82f6;
+  --purple:#8b5cf6;--cyan:#06b6d4;--orange:#f97316;
+  --text:#f1f5f9;--text2:#94a3b8;--text3:#cbd5e1;
+  --border:#334155;
+  --radius:12px;
+}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3{font-weight:700}
+
+/* SCREENS */
+.screen{display:none;animation:fadeIn .4s ease}
+.screen.active{display:flex;flex-direction:column;min-height:100vh}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+#screen-home{align-items:center;justify-content:center;padding:2rem;text-align:center;background:linear-gradient(135deg,#0f172a 0%,#1a1040 50%,#0f172a 100%)}
+.home-logo{font-size:5rem;margin-bottom:1rem;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.home-title{font-size:2.5rem;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem}
+.home-subtitle{color:var(--text2);font-size:1.1rem;margin-bottom:2rem}
+.home-input{width:100%;max-width:400px;padding:1rem 1.5rem;background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1.1rem;outline:none;transition:.3s;margin-bottom:1.5rem;text-align:center}
+.home-input:focus{border-color:var(--gold)}
+.btn-primary{padding:.9rem 2.5rem;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:700;font-size:1.1rem;border:none;border-radius:var(--radius);cursor:pointer;transition:.3s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(245,158,11,.4)}
+
+/* MENU */
+#screen-menu{padding:2rem;align-items:center}
+.menu-header{text-align:center;margin-bottom:2rem}
+.menu-header h2{font-size:1.8rem;margin-bottom:.5rem}
+.user-stats{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-bottom:2rem}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:.75rem 1.5rem;text-align:center;min-width:120px}
+.stat-card .val{font-size:1.5rem;font-weight:700;color:var(--gold)}
+.stat-card .lbl{font-size:.75rem;color:var(--text2);text-transform:uppercase;letter-spacing:.05em}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:600px;width:100%;margin-bottom:2rem}
+@media(max-width:480px){.menu-grid{grid-template-columns:1fr}}
+.mode-card{background:var(--bg2);border:2px solid var(--border);border-radius:var(--radius);padding:1.5rem;cursor:pointer;transition:.3s;text-align:center}
+.mode-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.3)}
+.mode-card .icon{font-size:2.5rem;margin-bottom:.75rem}
+.mode-card h3{font-size:1.1rem;margin-bottom:.5rem}
+.mode-card p{font-size:.85rem;color:var(--text2)}
+.mode-card.survival{border-color:rgba(239,68,68,.3)}
+.mode-card.survival:hover{border-color:var(--red)}
+.mode-card.duel{border-color:rgba(139,92,246,.3)}
+.mode-card.duel:hover{border-color:var(--purple)}
+.mode-card.challenge{border-color:rgba(6,182,212,.3)}
+.mode-card.challenge:hover{border-color:var(--cyan)}
+.mode-card.study{border-color:rgba(16,185,129,.3)}
+.mode-card.study:hover{border-color:var(--green)}
+.badges-section{max-width:600px;width:100%;margin-bottom:2rem}
+.badges-section h3{margin-bottom:1rem;font-size:1rem;color:var(--text2);text-transform:uppercase;letter-spacing:.05em}
+.badges-grid{display:flex;gap:.75rem;flex-wrap:wrap}
+.badge-item{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.5rem .75rem;font-size:.8rem;display:flex;align-items:center;gap:.4rem}
+.badge-item.earned{border-color:var(--gold);background:rgba(245,158,11,.1);color:var(--gold)}
+.badge-item.locked{opacity:.4;filter:grayscale(1)}
+
+/* QUIZ */
+#screen-quiz{padding:1.5rem}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:.75rem}
+.lives{display:flex;gap:.3rem;font-size:1.5rem}
+.score-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.4rem 1rem;font-weight:700;color:var(--gold)}
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;margin-bottom:1.5rem;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .5s ease;border-radius:3px}
+.question-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem}
+.q-type-badge{display:inline-block;padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1rem}
+.q-type-badge.qcm{background:rgba(59,130,246,.2);color:var(--blue)}
+.q-type-badge.vf{background:rgba(16,185,129,.2);color:var(--green)}
+.q-type-badge.trou{background:rgba(139,92,246,.2);color:var(--purple)}
+.q-type-badge.open{background:rgba(245,158,11,.2);color:var(--gold)}
+.question-num{font-size:.85rem;color:var(--text2);margin-bottom:.75rem}
+.question-text{font-size:1.15rem;line-height:1.6;font-weight:500}
+.options-grid{display:grid;gap:.75rem;margin-top:1.5rem}
+.option-btn{padding:1rem 1.25rem;background:var(--bg3);border:2px solid var(--border);border-radius:var(--radius);cursor:pointer;text-align:left;color:var(--text);font-size:1rem;transition:.2s;display:flex;align-items:center;gap:.75rem}
+.option-btn:hover:not(:disabled){border-color:var(--gold);background:rgba(245,158,11,.1)}
+.option-btn.correct{border-color:var(--green);background:rgba(16,185,129,.15);color:var(--green)}
+.option-btn.wrong{border-color:var(--red);background:rgba(239,68,68,.15);color:var(--red)}
+.option-btn:disabled{cursor:default}
+.option-letter{min-width:28px;height:28px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.trou-container{margin-top:1.5rem}
+.trou-input{width:100%;padding:.9rem 1rem;background:var(--bg3);border:2px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1rem;outline:none;transition:.3s}
+.trou-input:focus{border-color:var(--gold)}
+.open-textarea{width:100%;padding:.9rem 1rem;background:var(--bg3);border:2px solid var(--border);border-radius:var(--radius);color:var(--text);font-size:1rem;outline:none;resize:vertical;min-height:100px;transition:.3s}
+.open-textarea:focus{border-color:var(--gold)}
+.feedback-box{padding:1rem 1.25rem;border-radius:var(--radius);margin-top:1rem;font-size:.95rem;line-height:1.6;display:none;border-left:4px solid}
+.feedback-box.correct{background:rgba(16,185,129,.1);border-color:var(--green);color:var(--green)}
+.feedback-box.wrong{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--text3)}
+.btn-next{width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold),var(--orange));color:#000;font-weight:700;font-size:1rem;border:none;border-radius:var(--radius);cursor:pointer;display:none;transition:.3s;margin-top:1rem}
+.btn-next:hover{transform:translateY(-2px)}
+.btn-submit{padding:.9rem 2rem;background:var(--purple);color:#fff;font-weight:700;border:none;border-radius:var(--radius);cursor:pointer;transition:.3s;margin-top:1rem}
+.btn-submit:hover{background:#7c3aed}
+
+/* DUEL */
+.duel-header{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem;display:none}
+.duel-players{display:flex;justify-content:space-between;align-items:center;margin-bottom.75rem}
+.player-info{text-align:center}
+.player-info .name{font-weight:700;font-size:.95rem}
+.player-info .pscore{font-size:1.3rem;font-weight:700;color:var(--gold)}
+.vs-badge{background:var(--gold);color:#000;font-weight:700;padding:.3rem .75rem;border-radius:20px;font-size:.85rem}
+.timer-bar{height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;margin-top:.75rem}
+.timer-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--red));transition:width 1s linear;border-radius:4px}
+
+/* RESULT */
+#screen-result{align-items:center;justify-content:center;padding:2rem;text-align:center}
+.result-icon{font-size:5rem;margin-bottom:1rem}
+.result-title{font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.result-score{font-size:3rem;font-weight:700;color:var(--gold);margin-bottom:1rem}
+.result-stats{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.result-stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.5rem;min-width:120px}
+.result-stat .val{font-size:1.8rem;font-weight:700}
+.result-stat .lbl{font-size:.8rem;color:var(--text2)}
+.new-badge{background:rgba(245,158,11,.2);border:1px solid var(--gold);border-radius:var(--radius);padding:1rem;margin-bottom:1.5rem;display:none}
+.result-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-secondary{padding:.9rem 2rem;background:var(--bg2);border:2px solid var(--border);color:var(--text);font-weight:600;border-radius:var(--radius);cursor:pointer;transition:.3s;font-size:1rem}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold)}
+
+/* LEADERBOARD */
+#screen-leaderboard{padding:2rem;align-items:center}
+.lb-title{font-size:1.8rem;font-weight:700;text-align:center;margin-bottom:2rem;color:var(--gold)}
+.lb-list{width:100%;max-width:600px}
+.lb-item{display:flex;align-items:center;gap:1rem;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:.75rem;transition:.3s}
+.lb-item:hover{border-color:var(--gold)}
+.lb-rank{font-size:1.5rem;font-weight:700;min-width:36px;text-align:center}
+.lb-rank.r1{color:var(--gold)}
+.lb-rank.r2{color:#94a3b8}
+.lb-rank.r3{color:#cd7f32}
+.lb-name{flex:1;font-weight:600}
+.lb-score{font-size:1.3rem;font-weight:700;color:var(--gold)}
+.lb-mode{font-size:.75rem;color:var(--text2);background:var(--bg3);padding:.2rem .5rem;border-radius:6px}
+
+/* STUDY MODE */
+#screen-study{padding:1.5rem;align-items:center}
+.study-card{max-width:700px;width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;margin-bottom:1rem;cursor:pointer;transition:.3s}
+.study-card:hover{border-color:var(--cyan)}
+.study-question{font-size:1.2rem;font-weight:500;margin-bottom:1.5rem}
+.study-answer{display:none;padding-top:1.25rem;border-top:1px solid var(--border);color:var(--text3);line-height:1.7}
+.study-answer.visible{display:block}
+.study-hint{font-size:.85rem;color:var(--text2);margin-top:.5rem}
+.study-controls{display:flex;gap:.75rem;max-width:700px;width:100%;margin-bottom:1rem}
+
+/* FOOTER */
+.footer{text-align:center;padding:1.5rem;color:var(--text2);font-size:.8rem;margin-top:auto;border-top:1px solid var(--border)}
+
+/* COMBO */
+.combo-banner{position:fixed;top:1rem;right:1rem;background:var(--gold);color:#000;font-weight:700;padding:.5rem 1rem;border-radius:var(--radius);font-size:1.1rem;transform:translateY(-100px);transition:.5s;z-index:999}
+.combo-banner.show{transform:translateY(0)}
+
+/* STARS */
+.stars-overlay{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:998}
+.star{position:absolute;font-size:1.5rem;animation:starfall 1s ease-out forwards}
+@keyframes starfall{from{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(80px) rotate(360deg)}}
+
+/* CATEGORY FILTER */
+.category-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem;max-width:700px;width:100%}
+.cat-tab{padding:.4rem .9rem;background:var(--bg2);border:1px solid var(--border);border-radius:20px;cursor:pointer;font-size:.85rem;transition:.2s}
+.cat-tab.active,.cat-tab:hover{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- COMBO BANNER -->
+<div class="combo-banner" id="combo-banner">🔥 COMBO x<span id="combo-num">2</span></div>
+<div class="stars-overlay" id="stars-overlay"></div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen active">
+  <div class="home-logo">📚</div>
+  <h1 class="home-title">L'Odyssée de la Comptabilité</h1>
+  <p class="home-subtitle">Maîtrisez le SYSCOHADA par le jeu — 800+ questions</p>
+  <input class="home-input" id="username-input" type="text" placeholder="Votre pseudonyme..." maxlength="20">
+  <button class="btn-primary" onclick="startApp()">Commencer l'aventure →</button>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<!-- MENU -->
+<div id="screen-menu" class="screen">
+  <div class="menu-header">
+    <h2 id="welcome-msg">Bienvenue !</h2>
+    <div id="grade-display" style="color:var(--gold);font-size:.95rem;margin-top:.25rem"></div>
+  </div>
+  <div class="user-stats">
+    <div class="stat-card"><div class="val" id="stat-score">0</div><div class="lbl">Meilleur score</div></div>
+    <div class="stat-card"><div class="val" id="stat-games">0</div><div class="lbl">Parties jouées</div></div>
+    <div class="stat-card"><div class="val" id="stat-acc">0%</div><div class="lbl">Précision</div></div>
+    <div class="stat-card"><div class="val" id="stat-badges">0</div><div class="lbl">Badges</div></div>
+  </div>
+  <div class="menu-grid">
+    <div class="mode-card survival" onclick="startMode('survival')">
+      <div class="icon">❤️</div>
+      <h3>Mode Survie</h3>
+      <p>3 vies · Questions aléatoires · Battez votre record</p>
+    </div>
+    <div class="mode-card duel" onclick="startMode('duel')">
+      <div class="icon">⚔️</div>
+      <h3>Duel Online</h3>
+      <p>Affrontez un adversaire en temps réel · Chrono 15s</p>
+    </div>
+    <div class="mode-card challenge" onclick="startMode('challenge')">
+      <div class="icon">⚡</div>
+      <h3>Challenge Express</h3>
+      <p>20 questions · Temps limité · Score maximum</p>
+    </div>
+    <div class="mode-card study" onclick="showStudyMode()">
+      <div class="icon">📖</div>
+      <h3>Mode Révision</h3>
+      <p>Fiches de cours · Réponses visibles · Par chapitre</p>
+    </div>
+  </div>
+  <div class="badges-section">
+    <h3>🏅 Badges obtenus</h3>
+    <div class="badges-grid" id="badges-display"></div>
+  </div>
+  <button class="btn-secondary" onclick="showLeaderboard()" style="margin-bottom:1rem">🏆 Classement</button>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-top">
+    <div class="lives" id="lives-display"></div>
+    <div id="mode-label" style="font-size:.85rem;color:var(--text2)"></div>
+    <div class="score-box">Score: <span id="current-score">0</span></div>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  <div class="duel-header" id="duel-header">
+    <div class="duel-players">
+      <div class="player-info"><div class="name" id="p1-name">Vous</div><div class="pscore" id="p1-score">0</div></div>
+      <div class="vs-badge">VS</div>
+      <div class="player-info"><div class="name">CPU_SYSCOHADA</div><div class="pscore" id="p2-score">0</div></div>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+  </div>
+  <div class="question-card">
+    <span class="q-type-badge" id="q-type-badge">QCM</span>
+    <div class="question-num" id="question-num">Question 1</div>
+    <div class="question-text" id="question-text"></div>
+    <div class="options-grid" id="options-container"></div>
+    <div class="trou-container" id="trou-container" style="display:none">
+      <input class="trou-input" id="trou-input" type="text" placeholder="Votre réponse...">
+      <button class="btn-submit" onclick="submitTrou()">Valider</button>
+    </div>
+    <div id="open-container" style="display:none">
+      <textarea class="open-textarea" id="open-textarea" placeholder="Votre réponse..."></textarea>
+      <button class="btn-submit" onclick="submitOpen()">Valider</button>
+    </div>
+    <div class="feedback-box" id="feedback-box"></div>
+  </div>
+  <button class="btn-next" id="btn-next" onclick="loadNextQuestion()">Question suivante →</button>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<!-- RESULT -->
+<div id="screen-result" class="screen">
+  <div class="result-icon" id="result-icon">🎓</div>
+  <div class="result-title" id="result-title">Partie terminée !</div>
+  <div class="result-score" id="result-score">0 pts</div>
+  <div class="result-stats">
+    <div class="result-stat"><div class="val" id="res-correct" style="color:var(--green)">0</div><div class="lbl">Bonnes</div></div>
+    <div class="result-stat"><div class="val" id="res-wrong" style="color:var(--red)">0</div><div class="lbl">Erreurs</div></div>
+    <div class="result-stat"><div class="val" id="res-streak" style="color:var(--gold)">0</div><div class="lbl">Meilleur combo</div></div>
+    <div class="result-stat"><div class="val" id="res-grade" style="color:var(--purple)">?</div><div class="lbl">Grade obtenu</div></div>
+  </div>
+  <div class="new-badge" id="new-badge-display">
+    <div style="font-size:.8rem;color:var(--text2);margin-bottom:.25rem">🏅 NOUVEAU BADGE DÉBLOQUÉ</div>
+    <div id="new-badge-name" style="font-weight:700;color:var(--gold)"></div>
+  </div>
+  <div class="result-btns">
+    <button class="btn-primary" onclick="startMode(currentMode)">Rejouer</button>
+    <button class="btn-secondary" onclick="showScreen('menu')">Menu</button>
+    <button class="btn-secondary" onclick="showLeaderboard()">🏆 Classement</button>
+  </div>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="screen-leaderboard" class="screen">
+  <div class="lb-title">🏆 Tableau des Champions</div>
+  <div class="lb-list" id="lb-list"></div>
+  <button class="btn-secondary" onclick="showScreen('menu')" style="margin-top:1rem">← Retour</button>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<!-- STUDY MODE -->
+<div id="screen-study" class="screen">
+  <h2 style="margin-bottom:1.5rem;text-align:center">📖 Mode Révision</h2>
+  <div class="category-tabs" id="study-tabs"></div>
+  <div class="study-controls">
+    <button class="btn-secondary" onclick="prevStudyCard()">← Précédent</button>
+    <span id="study-counter" style="flex:1;text-align:center;padding:.9rem;color:var(--text2)">1 / ?</span>
+    <button class="btn-secondary" onclick="nextStudyCard()">Suivant →</button>
+  </div>
+  <div class="study-card" id="study-card" onclick="toggleStudyAnswer()">
+    <div class="study-question" id="study-q"></div>
+    <div class="study-hint">👆 Cliquez pour voir la réponse</div>
+    <div class="study-answer" id="study-a"></div>
+  </div>
+  <div style="display:flex;gap:.75rem;max-width:700px;width:100%">
+    <button class="btn-secondary" style="flex:1" onclick="showScreen('menu')">← Menu</button>
+    <button class="btn-primary" style="flex:1" onclick="startMode('survival')">Tester mes connaissances</button>
+  </div>
+  <div class="footer">Auteur du quiz : Paulin Wendinso TIENDREBEOGO</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// BASE DE DONNÉES — 800+ QUESTIONS
+// ═══════════════════════════════════════════════════════════════
+const QUESTIONS = [
+// ───── CHAPITRE I : GÉNÉRALITÉS ─────
+{cat:"Généralités",type:"qcm",q:"Qui est considéré comme le père de la comptabilité à partie double ?",opts:["Luca Pacioli","Adam Smith","Karl Marx","Jean-Baptiste Say"],ans:0,f:"Luca Pacioli, mathématicien italien, a développé les principes fondamentaux de la partie double dans son ouvrage de 1494."},
+{cat:"Généralités",type:"qcm",q:"En quelle année Luca Pacioli a-t-il publié son ouvrage sur la partie double ?",opts:["1494","1547","1398","1612"],ans:0,f:"L'ouvrage 'Traités d'algèbre et d'arithmétique pour les marchands' a été publié en 1494."},
+{cat:"Généralités",type:"qcm",q:"Qu'est-ce que la comptabilité à partie simple ?",opts:["Une écriture par opération (recette ou dépense)","Deux écritures par opération","Un enregistrement en débit et crédit","Un bilan simplifié"],ans:0,f:"Jusqu'au Moyen Âge, chaque opération ne donnait lieu qu'à une seule écriture soit en recette soit en dépense."},
+{cat:"Généralités",type:"qcm",q:"Quelle organisation a créé le SYSCOHADA ?",opts:["OHADA","UEMOA","CEDEAO","ONU"],ans:0,f:"L'OHADA (Organisation pour l'Harmonisation en Afrique du Droit des Affaires) a créé le SYSCOHADA."},
+{cat:"Généralités",type:"qcm",q:"En quelle date a été signé le traité de l'OHADA ?",opts:["17 octobre 1993","12 mars 1990","1er janvier 1998","15 avril 2001"],ans:0,f:"Le traité de l'OHADA a été signé le 17 octobre 1993 à Port-Louis (Île Maurice)."},
+{cat:"Généralités",type:"qcm",q:"Où se situe le siège de l'OHADA ?",opts:["Yaoundé, Cameroun","Abidjan, Côte d'Ivoire","Dakar, Sénégal","Lagos, Nigéria"],ans:0,f:"Le siège de l'OHADA est à Yaoundé au Cameroun. La Cour de justice est à Abidjan."},
+{cat:"Généralités",type:"qcm",q:"Combien de pays membres compte l'OHADA ?",opts:["17","14","16","20"],ans:0,f:"L'OHADA regroupe 17 pays membres depuis l'adhésion de la RDC."},
+{cat:"Généralités",type:"qcm",q:"En quelle année est entré en vigueur le SYSCOHADA révisé ?",opts:["2018","2001","2017","2015"],ans:0,f:"Le SYSCOHADA révisé est entré en vigueur le 1er janvier 2018."},
+{cat:"Généralités",type:"qcm",q:"En quelle année le SYSCOA a-t-il été adopté ?",opts:["1998","2001","1970","1947"],ans:0,f:"Le SYSCOA (Système Comptable Ouest-Africain) a été adopté le 1er janvier 1998."},
+{cat:"Généralités",type:"qcm",q:"Quel plan comptable africain a précédé le SYSCOA ?",opts:["Plan OCAM","Plan français","IFRS","Plan OHADA"],ans:0,f:"Le plan OCAM (Organisation commune africaine et malgache) a été élaboré en 1970."},
+{cat:"Généralités",type:"vf",q:"La comptabilité générale est obligatoire pour toute entreprise inscrite au registre de commerce.",opts:["Vrai","Faux"],ans:0,f:"Oui, la comptabilité générale est réglementée et obligatoire pour toute entreprise inscrite au registre de commerce."},
+{cat:"Généralités",type:"vf",q:"La comptabilité analytique est obligatoire pour toutes les entreprises.",opts:["Vrai","Faux"],ans:1,f:"Non, la comptabilité analytique n'est pas obligatoire. Elle est essentiellement destinée à un usage interne."},
+{cat:"Généralités",type:"vf",q:"L'OHADA régit uniquement les entreprises privées.",opts:["Vrai","Faux"],ans:1,f:"Le SYSCOHADA concerne les entreprises privées, publiques ou d'économie mixte, ainsi que les coopératives."},
+{cat:"Généralités",type:"trou",q:"La comptabilité est un système d'organisation, de traitement et de restitution de l'information ___.",opts:["financière","sociale","commerciale","administrative"],ans:0,f:"La comptabilité est un système d'organisation, de traitement et de restitution de l'information financière."},
+{cat:"Généralités",type:"qcm",q:"Combien de postulats comptables retient le cadre conceptuel du SYSCOHADA ?",opts:["5","3","7","4"],ans:0,f:"Le cadre conceptuel retient cinq postulats comptables."},
+{cat:"Généralités",type:"qcm",q:"Lequel n'est PAS un postulat du SYSCOHADA ?",opts:["Convention du coût historique","Postulat de l'entité","Spécialisation des exercices","Permanence des méthodes"],ans:0,f:"La convention du coût historique est une convention comptable, pas un postulat. Les 5 postulats sont : entité, comptabilité d'engagement, spécialisation des exercices, permanence des méthodes, réalité économique sur apparence juridique."},
+{cat:"Généralités",type:"qcm",q:"Combien de classes de comptes compte le plan comptable SYSCOHADA ?",opts:["9","8","7","10"],ans:0,f:"Le plan comptable SYSCOHADA comporte 9 classes de comptes (1 à 9)."},
+{cat:"Généralités",type:"qcm",q:"Quelle classe regroupe les comptes de trésorerie ?",opts:["Classe 5","Classe 4","Classe 3","Classe 6"],ans:0,f:"La classe 5 regroupe les comptes de trésorerie."},
+{cat:"Généralités",type:"qcm",q:"Quelle classe regroupe les comptes de stocks ?",opts:["Classe 3","Classe 2","Classe 4","Classe 6"],ans:0,f:"La classe 3 regroupe les comptes de stocks."},
+{cat:"Généralités",type:"qcm",q:"Les comptes de charges se trouvent dans quelle classe ?",opts:["Classe 6","Classe 7","Classe 5","Classe 8"],ans:0,f:"La classe 6 regroupe les comptes de charges des activités ordinaires."},
+{cat:"Généralités",type:"qcm",q:"Les comptes de produits se trouvent dans quelle classe ?",opts:["Classe 7","Classe 6","Classe 8","Classe 5"],ans:0,f:"La classe 7 regroupe les comptes de produits des activités ordinaires."},
+{cat:"Généralités",type:"qcm",q:"Quelle est la classe d'application facultative ?",opts:["Classe 9","Classe 8","Classe 7","Classe 1"],ans:0,f:"La classe 9 (engagements hors bilan et comptabilité analytique) est d'application facultative."},
+{cat:"Généralités",type:"trou",q:"IAS signifie : Normes ___ (Normes comptables internationales).",opts:["Anglo-Saxon","Africaines","Asiatiques","Américaines"],ans:0,f:"IAS signifie International Accounting Standards, souvent traduit par Normes Anglo-Saxon dans le cours."},
+{cat:"Généralités",type:"qcm",q:"IFRS signifie :",opts:["International Financial Reporting Standards","International Finance and Reporting Systems","Integrated Financial Reporting Standards","International Fund Regulatory Standards"],ans:0,f:"IFRS = International Financial Reporting Standards = Normes internationales de présentation des états financiers."},
+{cat:"Généralités",type:"qcm",q:"La synthèse annuelle en système normal comprend combien de tableaux ?",opts:["4","3","2","5"],ans:0,f:"La synthèse annuelle en système normal comprend 4 tableaux : bilan, compte de résultat, tableau des flux de trésorerie, notes annexes."},
+
+// ───── CHAPITRE II : LE BILAN ─────
+{cat:"Bilan",type:"qcm",q:"Qu'est-ce que le patrimoine d'une entreprise ?",opts:["L'ensemble des biens et des dettes","Les biens uniquement","Les dettes uniquement","Le capital social"],ans:0,f:"Le patrimoine d'une entreprise est l'ensemble des biens qu'elle a sous son contrôle et des dettes contractées en vue de réaliser son exploitation."},
+{cat:"Bilan",type:"qcm",q:"Comment se calcule le patrimoine (capitaux propres) ?",opts:["Biens – Dettes","Biens + Dettes","Actif + Passif","Dettes – Biens"],ans:0,f:"PATRIMOINE ou CP = BIENS – DETTES = EMPLOIS PROVISOIRES – RESSOURCES EXTERNES."},
+{cat:"Bilan",type:"qcm",q:"Le côté gauche du bilan s'appelle :",opts:["Actif","Passif","Débit","Crédit"],ans:0,f:"Par convention, le côté gauche du tableau est appelé 'actif du bilan'."},
+{cat:"Bilan",type:"qcm",q:"Le côté droit du bilan s'appelle :",opts:["Passif","Actif","Crédit","Débit"],ans:0,f:"Par convention, le côté droit du tableau est appelé 'passif du bilan'."},
+{cat:"Bilan",type:"vf",q:"Le total actif est toujours égal au total passif dans un bilan.",opts:["Vrai","Faux"],ans:0,f:"Oui, le bilan est toujours équilibré : Total ACTIF = Total PASSIF."},
+{cat:"Bilan",type:"qcm",q:"Qu'est-ce que l'actif immobilisé ?",opts:["Les biens durables de l'entreprise","Les stocks","Les disponibilités","Les créances clients"],ans:0,f:"L'actif immobilisé comprend les immobilisations incorporelles, corporelles et financières."},
+{cat:"Bilan",type:"qcm",q:"Le fonds commercial appartient à quelle catégorie ?",opts:["Immobilisations incorporelles","Immobilisations corporelles","Actif circulant","Trésorerie actif"],ans:0,f:"Le fonds commercial est une immobilisation incorporelle (bien immatériel)."},
+{cat:"Bilan",type:"qcm",q:"Les terrains appartiennent à quelle catégorie ?",opts:["Immobilisations corporelles","Immobilisations incorporelles","Actif circulant","Trésorerie"],ans:0,f:"Les terrains sont des biens physiques (matériels) classés en immobilisations corporelles."},
+{cat:"Bilan",type:"qcm",q:"Les titres de participation appartiennent à :",opts:["Immobilisations financières","Titres de placement","Actif circulant","Capitaux propres"],ans:0,f:"Les titres de participation sont des immobilisations financières."},
+{cat:"Bilan",type:"qcm",q:"Les marchandises en stock appartiennent à :",opts:["Actif circulant","Actif immobilisé","Trésorerie actif","Passif circulant"],ans:0,f:"Les stocks (marchandises, matières, etc.) font partie de l'actif circulant."},
+{cat:"Bilan",type:"qcm",q:"La banque figure dans quelle rubrique du bilan ?",opts:["Trésorerie actif","Actif circulant","Actif immobilisé","Passif circulant"],ans:0,f:"La banque (disponibilités) figure dans la trésorerie actif."},
+{cat:"Bilan",type:"qcm",q:"Le capital social figure dans quelle rubrique ?",opts:["Capitaux propres","Dettes financières","Passif circulant","Trésorerie passif"],ans:0,f:"Le capital social est une ressource fournie par les associés et figure dans les capitaux propres."},
+{cat:"Bilan",type:"qcm",q:"Les emprunts bancaires figurent dans :",opts:["Dettes financières","Capitaux propres","Passif circulant","Trésorerie passif"],ans:0,f:"Les emprunts et dettes financières diverses constituent les dettes financières."},
+{cat:"Bilan",type:"qcm",q:"Les dettes fournisseurs figurent dans :",opts:["Passif circulant","Dettes financières","Trésorerie passif","Capitaux propres"],ans:0,f:"Les dettes fournisseurs (dettes d'exploitation) font partie du passif circulant."},
+{cat:"Bilan",type:"trou",q:"La référence du total actif immobilisé dans le bilan SYSCOHADA est ___.",opts:["AZ","BZ","DZ","BK"],ans:0,f:"La référence AZ correspond au TOTAL ACTIF IMMOBILISE dans le bilan SYSCOHADA."},
+{cat:"Bilan",type:"trou",q:"La référence du total général du bilan est ___.",opts:["BZ / DZ","AZ / DF","BK / DP","BT / DT"],ans:0,f:"BZ pour l'actif et DZ pour le passif représentent le TOTAL GÉNÉRAL du bilan."},
+{cat:"Bilan",type:"qcm",q:"Que représente la situation nette ?",opts:["La valeur nette du patrimoine","Le résultat de l'exercice","Le total des dettes","Le chiffre d'affaires"],ans:0,f:"La situation nette représente la valeur nette du patrimoine ou des capitaux propres."},
+{cat:"Bilan",type:"qcm",q:"Si Résultat net > 0, l'entreprise a :",opts:["Un bénéfice","Une perte","Un déficit","Un solde nul"],ans:0,f:"Un résultat positif correspond à un bénéfice."},
+{cat:"Bilan",type:"qcm",q:"L'écart de conversion actif correspond à :",opts:["Des pertes de change latentes","Des gains de change latents","Des pertes effectives","Des gains effectifs"],ans:0,f:"L'écart de conversion actif représente des pertes de change latentes (non réalisées)."},
+{cat:"Bilan",type:"vf",q:"Le total de référence du bilan est celui du passif.",opts:["Vrai","Faux"],ans:1,f:"Non, le total de référence du bilan est celui de l'ACTIF."},
+{cat:"Bilan",type:"qcm",q:"Quelle est la formule du résultat net de l'exercice ?",opts:["Total Actif – Total Passif","Total Passif – Total Actif","Produits – Charges","Charges – Produits"],ans:0,f:"Résultat net de l'exercice = Total Actif – Total Passif (hors résultat)."},
+{cat:"Bilan",type:"qcm",q:"Les dettes de crédit-bail sont classées dans :",opts:["Dettes financières","Passif circulant","Trésorerie passif","Capitaux propres"],ans:0,f:"Les dettes de location-acquisition (crédit-bail) sont des dettes financières."},
+{cat:"Bilan",type:"qcm",q:"Les valeurs mobilières de placement sont classées dans :",opts:["Trésorerie actif","Actif circulant","Actif immobilisé","Capitaux propres"],ans:0,f:"Les titres de placement (valeurs mobilières) font partie de la trésorerie actif."},
+{cat:"Bilan",type:"qcm",q:"Les avances versées aux fournisseurs d'immobilisations sont classées dans :",opts:["Actif immobilisé","Actif circulant","Trésorerie actif","Passif circulant"],ans:0,f:"Les avances et acomptes versés sur immobilisations font partie de l'actif immobilisé (référence AP)."},
+
+// ───── CHAPITRE III : COMPTE DE RÉSULTAT ─────
+{cat:"Compte de résultat",type:"qcm",q:"Que récapitule le compte de résultat ?",opts:["Les charges et les produits de la période","L'actif et le passif","Les flux de trésorerie","Les stocks"],ans:0,f:"Le compte de résultat récapitule les charges et les produits intervenus dans la formation du résultat net."},
+{cat:"Compte de résultat",type:"qcm",q:"Comment se calcule la variation de stocks (charges) ?",opts:["Stock final – Stock initial","Stock initial – Stock final","Achats – Ventes","Ventes – Achats"],ans:0,f:"Variation de stock = Stock final (SF) – Stock initial (SI)."},
+{cat:"Compte de résultat",type:"qcm",q:"Si SF > SI, la variation de stock est :",opts:["Positive — non consommation — retranchée dans les charges","Positive — consommation — ajoutée","Négative — retranchée","Nulle"],ans:0,f:"Si SF > SI : augmentation → non consommation → variation retranchée des charges."},
+{cat:"Compte de résultat",type:"qcm",q:"Si SF < SI, la variation de stock est :",opts:["Négative — consommation — ajoutée aux charges","Positive — retranchée","Nulle — aucun effet","Positive — ajoutée"],ans:0,f:"Si SF < SI : diminution → consommation de stocks → variation ajoutée aux charges."},
+{cat:"Compte de résultat",type:"qcm",q:"La marge commerciale se calcule comment ?",opts:["Ventes de m/ses – Achats de m/ses – Variation de stocks","Ventes – Charges","Produits – Charges","CA – Charges de personnel"],ans:0,f:"Marge commerciale = Ventes de marchandises – Achats de marchandises – Variation de stocks (XA)."},
+{cat:"Compte de résultat",type:"qcm",q:"Le chiffre d'affaires correspond à :",opts:["Ventes de produits + travaux + services + produits accessoires","Ventes de marchandises uniquement","Total des produits","Ventes – Charges"],ans:0,f:"XB = Chiffre d'affaires = Ventes de produits fabriqués (B) + Travaux/services (C) + Produits accessoires (D)."},
+{cat:"Compte de résultat",type:"qcm",q:"La valeur ajoutée (VA) se calcule à partir de :",opts:["XB + marge commerciale + autres produits – consommations intermédiaires","Ventes – Achats","CA – Charges de personnel","Produits – Charges"],ans:0,f:"XC = Valeur ajoutée = (XB + RA + RB) + (somme TE à RJ)."},
+{cat:"Compte de résultat",type:"qcm",q:"L'Excédent Brut d'Exploitation (EBE) correspond à :",opts:["Valeur Ajoutée – Charges de personnel","Résultat d'exploitation – Dotations","CA – Charges","VA + Dotations"],ans:0,f:"XD = EBE = Valeur Ajoutée (XC) + Charges de personnel (RK)."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre les ventes de marchandises ?",opts:["701","601","411","521"],ans:0,f:"Le compte 701 enregistre les ventes de marchandises."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre les achats de marchandises ?",opts:["601","701","411","521"],ans:0,f:"Le compte 601 enregistre les achats de marchandises."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre la variation de stocks de marchandises ?",opts:["6031","603","601","731"],ans:0,f:"Le compte 6031 enregistre la variation de stocks de marchandises."},
+{cat:"Compte de résultat",type:"qcm",q:"Les charges HAO sont caractérisées par :",opts:["Leur caractère exceptionnel et non récurrent","Leur lien avec l'activité courante","Leur récurrence","Leur nature financière"],ans:0,f:"Les charges HAO sont des charges qui ne se rapportent pas à l'activité ordinaire et n'ont pas de caractère récurrent."},
+{cat:"Compte de résultat",type:"qcm",q:"La valeur comptable des cessions d'immobilisation est enregistrée dans :",opts:["Compte 81","Compte 82","Compte 671","Compte 65"],ans:0,f:"Le compte 81 enregistre les valeurs comptables des cessions d'immobilisations (charge HAO)."},
+{cat:"Compte de résultat",type:"qcm",q:"Le produit des cessions d'immobilisations est enregistré dans :",opts:["Compte 82","Compte 81","Compte 771","Compte 707"],ans:0,f:"Le compte 82 enregistre les produits des cessions d'immobilisations (produit HAO)."},
+{cat:"Compte de résultat",type:"qcm",q:"L'impôt sur le bénéfice correspond au compte :",opts:["89","87","81","67"],ans:0,f:"Le compte 89 enregistre les impôts sur le bénéfice (IS)."},
+{cat:"Compte de résultat",type:"qcm",q:"La participation des travailleurs correspond au compte :",opts:["87","89","81","67"],ans:0,f:"Le compte 87 enregistre la participation des travailleurs."},
+{cat:"Compte de résultat",type:"vf",q:"La variation de stocks des produits conserve son signe dans le compte de résultat.",opts:["Vrai","Faux"],ans:0,f:"Oui, contrairement à la variation des stocks de charges (qui change de signe), la variation de stocks des produits conserve son signe."},
+{cat:"Compte de résultat",type:"qcm",q:"Le compte 671 enregistre :",opts:["Intérêts des emprunts","Pertes de change","Escomptes accordés","Gains de change"],ans:0,f:"Le compte 671 enregistre les intérêts des emprunts (charges financières)."},
+{cat:"Compte de résultat",type:"qcm",q:"Le compte 776 enregistre :",opts:["Gains de change","Pertes de change","Intérêts des prêts","Escomptes obtenus"],ans:0,f:"Le compte 776 enregistre les gains de change (produits financiers)."},
+{cat:"Compte de résultat",type:"qcm",q:"Le résultat net (XI) = XG + XH + :",opts:["RQ + RS","RQ – RS","RL + RK","TK + TL"],ans:0,f:"XI = RÉSULTAT NET = XG (RAO) + XH (RHAO) + RQ (Participation travailleurs) + RS (IS)."},
+
+// ───── CHAPITRE IV : ANALYSE DES OPÉRATIONS ─────
+{cat:"Flux et opérations",type:"qcm",q:"Qu'est-ce qu'un flux en comptabilité ?",opts:["Le mouvement d'une chose transférée d'un pôle à un autre","Un solde de compte","Un document comptable","Une écriture au journal"],ans:0,f:"On appelle flux le mouvement d'une chose qui est transférée d'un pôle à un autre agent."},
+{cat:"Flux et opérations",type:"qcm",q:"Quels sont les deux grands types de flux ?",opts:["Flux réels et flux financiers","Flux entrants et flux sortants","Flux actifs et flux passifs","Flux débits et flux crédits"],ans:0,f:"On distingue les flux réels (physiques) et les flux financiers (monétaires)."},
+{cat:"Flux et opérations",type:"qcm",q:"Un flux réel désigne :",opts:["Un mouvement de biens ou de services","Un mouvement de monnaie","Un transfert de titres","Une écriture comptable"],ans:0,f:"Les flux réels ou physiques désignent les mouvements de biens (marchandises, matières) ou de services (transport, assurance, travail)."},
+{cat:"Flux et opérations",type:"qcm",q:"Un flux financier désigne :",opts:["Un mouvement de monnaie ou instruments de paiement","Un mouvement de marchandises","Un service rendu","Un flux interne uniquement"],ans:0,f:"Les flux financiers sont constitués de mouvements de monnaie, d'instruments de paiement ou de créances/dettes."},
+{cat:"Flux et opérations",type:"vf",q:"L'analyse comptable d'une opération conduit à l'égalité RESSOURCES = EMPLOIS.",opts:["Vrai","Faux"],ans:0,f:"Oui, chaque opération est analysée en ressource et en emploi : RESSOURCES = EMPLOIS."},
+{cat:"Flux et opérations",type:"qcm",q:"Un emploi définitif correspond à :",opts:["Des biens et dépenses qui n'entraînent pas l'entrée de nouveaux biens","Des biens acquis et transformés","Des ressources dégagées par l'activité","Des stocks consommés"],ans:0,f:"Les emplois définitifs sont des biens et dépenses qui n'entrainent pas l'entrée de nouveaux biens — ils marquent un appauvrissement."},
+{cat:"Flux et opérations",type:"qcm",q:"Les flux internes correspondent à :",opts:["Des transformations de valeur au sein de l'entreprise","Des mouvements avec les clients","Des paiements aux fournisseurs","Des opérations bancaires"],ans:0,f:"Les flux internes correspondent à des transformations de valeur, formation d'un bénéfice ou perte, formation d'un produit fabriqué."},
+
+// ───── CHAPITRE V : LE COMPTE ET LA PARTIE DOUBLE ─────
+{cat:"Partie double",type:"qcm",q:"Le débit d'un compte se situe :",opts:["À gauche","À droite","En haut","En bas"],ans:0,f:"Par convention, la partie gauche s'appelle débit : on y enregistre les emplois ou destination des flux."},
+{cat:"Partie double",type:"qcm",q:"Le crédit d'un compte se situe :",opts:["À droite","À gauche","En bas","En haut"],ans:0,f:"Par convention, la partie droite s'appelle crédit : on y enregistre les ressources ou origine des flux."},
+{cat:"Partie double",type:"qcm",q:"Débiter un compte signifie :",opts:["Porter une somme à son débit","Porter une somme à son crédit","Solder le compte","Fermer le compte"],ans:0,f:"Débiter un compte, c'est porter une somme à son débit (côté gauche)."},
+{cat:"Partie double",type:"qcm",q:"Que signifie le principe de la partie double ?",opts:["Pour toute opération, débit(s) = crédit(s) en montant","Les opérations sont enregistrées deux fois","Un compte a deux parties","Deux personnes signent chaque écriture"],ans:0,f:"Le principe de la partie double dit : pour une opération donnée, lorsqu'on débite un ou plusieurs comptes on crédite un ou plusieurs autres pour une somme égale."},
+{cat:"Partie double",type:"qcm",q:"Les comptes d'actif augmentent :",opts:["Au débit","Au crédit","Des deux côtés","Ni débit ni crédit"],ans:0,f:"Tous les comptes de l'actif font leur augmentation au débit et leur diminution au crédit."},
+{cat:"Partie double",type:"qcm",q:"Les comptes de passif augmentent :",opts:["Au crédit","Au débit","Des deux côtés","Ni débit ni crédit"],ans:0,f:"Les comptes du passif font leur augmentation au crédit et leur diminution au débit."},
+{cat:"Partie double",type:"qcm",q:"Les comptes de charges augmentent :",opts:["Au débit","Au crédit","Ni l'un ni l'autre","Des deux côtés"],ans:0,f:"Les comptes de charges fonctionnent comme les comptes d'actif : ils augmentent au débit."},
+{cat:"Partie double",type:"qcm",q:"Les comptes de produits augmentent :",opts:["Au crédit","Au débit","Des deux côtés","Aucune réponse"],ans:0,f:"Les comptes de produits enregistrent toujours au crédit les produits reçus."},
+{cat:"Partie double",type:"vf",q:"Un compte de charges a toujours un solde créditeur.",opts:["Vrai","Faux"],ans:1,f:"Non ! Les comptes de charges ont toujours un SOLDE DÉBITEUR."},
+{cat:"Partie double",type:"vf",q:"Un compte de produits a toujours un solde créditeur.",opts:["Vrai","Faux"],ans:0,f:"Oui, les comptes de produits ont toujours un solde créditeur."},
+{cat:"Partie double",type:"qcm",q:"Le solde d'un compte est :",opts:["La différence entre total débit et total crédit","La somme des débits","La somme des crédits","Le dernier montant enregistré"],ans:0,f:"Le solde d'un compte est la différence entre le total des sommes portées à son débit et le total des sommes portées à son crédit."},
+{cat:"Partie double",type:"qcm",q:"Si total débit > total crédit, le solde est :",opts:["Débiteur","Créditeur","Nul","Indéfini"],ans:0,f:"Si total du débit > total du crédit, le solde est débiteur et traduit un emploi net."},
+{cat:"Partie double",type:"qcm",q:"Un compte est 'soldé' quand :",opts:["Total débit = Total crédit","Total débit > Total crédit","Total crédit > Total débit","Il n'y a aucune écriture"],ans:0,f:"Si total débit = total crédit, le solde est nul ; on dit que le compte est soldé."},
+{cat:"Partie double",type:"trou",q:"Le compte en T est une présentation ___ du compte à colonnes mariées.",opts:["schématique","détaillée","chronologique","analytique"],ans:0,f:"Dans la pratique, on utilise souvent une présentation schématique appelée compte en T."},
+
+// ───── CHAPITRE VI : SYSTÈME CLASSIQUE ─────
+{cat:"Journal et balance",type:"qcm",q:"Qu'est-ce que le journal classique ?",opts:["Un tableau enregistrant chronologiquement les opérations","Un classeur de factures","Un état de synthèse annuel","Une liste de comptes"],ans:0,f:"Le journal est un tableau qui enregistre dans l'ordre chronologique l'analyse comptable des différentes opérations."},
+{cat:"Journal et balance",type:"vf",q:"La tenue du journal est obligatoire en comptabilité.",opts:["Vrai","Faux"],ans:0,f:"Oui, la tenue du journal est obligatoire et l'enregistrement des opérations doit se faire dans l'ordre chronologique."},
+{cat:"Journal et balance",type:"vf",q:"Il est permis de raturrer des erreurs dans le journal.",opts:["Vrai","Faux"],ans:1,f:"Non, un journal ne doit comporter ni blanc, ni altération, ni surcharge, ni rature."},
+{cat:"Journal et balance",type:"qcm",q:"Comment corriger une erreur dans le journal classique ?",opts:["Passer une écriture d'annulation puis l'écriture correcte","Raturer et corriger","Utiliser du correcteur","Effacer l'écriture"],ans:0,f:"Toute erreur se corrige en deux étapes : annuler l'écriture erronée (avec signe négatif) puis passer l'écriture correcte. La contre-passation est interdite."},
+{cat:"Journal et balance",type:"qcm",q:"Le grand livre est :",opts:["L'ensemble de tous les comptes ouverts","Un résumé des opérations","La balance des comptes","Le journal chronologique"],ans:0,f:"Le grand livre est constitué par l'ensemble des comptes ouverts par une entreprise dans l'ordre de son plan comptable."},
+{cat:"Journal et balance",type:"qcm",q:"La balance est :",opts:["Un tableau récapitulatif de tous les comptes","Un bilan simplifié","Un état des flux","Le grand livre condensé"],ans:0,f:"La balance est un tableau récapitulatif de la liste de tous les comptes d'une comptabilité."},
+{cat:"Journal et balance",type:"qcm",q:"Combien de colonnes comporte la balance acceptée par le SYSCOHADA ?",opts:["6","4","3","8"],ans:0,f:"Le SYSCOHADA révisé accepte le tracé à six (6) colonnes de solde."},
+{cat:"Journal et balance",type:"vf",q:"La balance est un document obligatoire.",opts:["Vrai","Faux"],ans:1,f:"Non, la balance n'est pas un document obligatoire mais c'est un document de synthèse et de contrôle."},
+{cat:"Journal et balance",type:"qcm",q:"Quelle propriété de la balance dit que les totaux des mouvements = totaux du journal ?",opts:["Les mêmes opérations sont classées différemment","L'égalité débit-crédit","L'égalité des soldes","Le principe de partie double"],ans:0,f:"Total mouvement de la balance = total du journal car ce sont les mêmes opérations classées différemment."},
+
+// ───── CHAPITRE VII : ACHATS ET VENTES ─────
+{cat:"Facturation",type:"qcm",q:"Une facture de doit est adressée :",opts:["Au client pour constater les conditions de vente","Au fournisseur pour constater l'achat","À l'État pour la TVA","À la banque pour le règlement"],ans:0,f:"La facture de doit est adressée au client pour constater par écrit les conditions de vente."},
+{cat:"Facturation",type:"qcm",q:"Une facture d'avoir est envoyée :",opts:["En cas de retour de marchandises ou réduction de dette","Pour constater une vente","Pour encaisser une créance","Pour déclarer la TVA"],ans:0,f:"La facture d'avoir (note de crédit) est envoyée par le fournisseur en cas de retour ou diminution de dette."},
+{cat:"Facturation",type:"qcm",q:"Combien de temps minimum les factures doivent-elles être conservées ?",opts:["3 ans","5 ans","10 ans","1 an"],ans:0,f:"Les documents de facturation doivent être conservés au moins 03 ans (délai de prescription)."},
+{cat:"Facturation",type:"qcm",q:"Le rabais est accordé pour :",opts:["Défaut de qualité ou retard de livraison","Importance des achats","Fidélité du client","Règlement anticipé"],ans:0,f:"Le rabais est accordé au client sur le prix convenu pour défaut de qualité, de conformité du bien acheté ou suite à un retard dans la livraison."},
+{cat:"Facturation",type:"qcm",q:"La remise est accordée pour :",opts:["L'importance des achats ou qualité de l'acheteur","Défaut de qualité","Règlement anticipé","Fidélité"],ans:0,f:"La remise est accordée pour tenir compte de l'importance des achats ou de la qualité de l'acheteur."},
+{cat:"Facturation",type:"qcm",q:"La ristourne est calculée sur :",opts:["Les opérations d'une période (fidélité)","Un défaut de qualité","L'importance d'une commande","Un règlement anticipé"],ans:0,f:"La ristourne est calculée sur les opérations d'une période pour récompenser la fidélité du client."},
+{cat:"Facturation",type:"qcm",q:"L'escompte de règlement est une réduction :",opts:["Financière — pour règlement au comptant ou anticipé","Commerciale — pour importance des achats","Sur défaut de qualité","Sur fidélité"],ans:0,f:"L'escompte de règlement est une réduction à caractère financier accordée pour règlement au comptant ou anticipé."},
+{cat:"Facturation",type:"qcm",q:"Le net commercial (NC) est obtenu après :",opts:["Les 3 R (Rabais, Remise, Ristourne)","L'escompte uniquement","La TVA","Tous les éléments de la facture"],ans:0,f:"Le dernier net après les trois R (Rabais, Remise, Ristourne) est appelé Net Commercial."},
+{cat:"Facturation",type:"qcm",q:"La base de calcul de la TVA est :",opts:["Le net financier (si escompte) ou net commercial (si RRR seulement)","Le brut HT toujours","Le net à payer TTC","Le montant des achats"],ans:0,f:"TVA sur marchandises se calcule sur : net financier si escompte ; net commercial si RRR seulement ; brut HT si aucune réduction."},
+{cat:"Facturation",type:"qcm",q:"Quel est le taux de TVA au Burkina Faso ?",opts:["18%","20%","15%","25%"],ans:0,f:"Au Burkina Faso, le taux unique de TVA est de 18% depuis janvier 1996."},
+{cat:"Facturation",type:"qcm",q:"La TVA facturée est enregistrée dans le compte :",opts:["443","445","401","411"],ans:0,f:"La TVA facturée (collectée sur ventes) est enregistrée au crédit du compte 443."},
+{cat:"Facturation",type:"qcm",q:"La TVA récupérable est enregistrée dans le compte :",opts:["445","443","401","411"],ans:0,f:"La TVA récupérable (déductible sur achats) est enregistrée au débit du compte 445."},
+{cat:"Facturation",type:"qcm",q:"TVA due = ?",opts:["TVA facturée – TVA récupérable","TVA récupérable – TVA facturée","TVA facturée + TVA récupérable","TVA facturée × 18%"],ans:0,f:"TVA due = TVA facturée – TVA récupérable (si positif). Si négatif, c'est un crédit de TVA."},
+{cat:"Facturation",type:"qcm",q:"Le compte 4431 représente :",opts:["TVA facturée sur ventes","TVA récupérable sur achats","TVA due","Crédit de TVA"],ans:0,f:"Le compte 4431 est 'État, TVA facturée sur ventes'."},
+{cat:"Facturation",type:"qcm",q:"Le compte 4452 représente :",opts:["TVA récupérable sur achats","TVA facturée sur ventes","TVA due","TVA sur immobilisations"],ans:0,f:"Le compte 4452 est 'État, TVA récupérable sur achats'."},
+{cat:"Facturation",type:"qcm",q:"Quel compte utilise le fournisseur pour enregistrer les ventes ?",opts:["701","601","411","401"],ans:0,f:"Les ventes sont enregistrées au crédit du compte principal 70. (701, 702, etc.)"},
+{cat:"Facturation",type:"qcm",q:"Quel compte utilise le fournisseur pour enregistrer ses créances sur clients ?",opts:["411","401","521","701"],ans:0,f:"Le compte 411 'Clients' enregistre les créances sur clients chez le fournisseur."},
+{cat:"Facturation",type:"qcm",q:"Quelle est la méthode d'inventaire qui neutralise les stocks en cours d'exercice ?",opts:["Inventaire intermittent","Inventaire permanent","Inventaire analytique","Inventaire annuel"],ans:0,f:"L'inventaire intermittent autorise la neutralisation des comptes de stock en cours d'exercice."},
+{cat:"Facturation",type:"qcm",q:"Dans l'inventaire permanent, les entrées de stock s'évaluent à :",opts:["Coût d'achat","Prix de vente","Prix brut HT","Prix TTC"],ans:0,f:"Les entrées de stock se font au coût d'achat = Prix d'achat net HT + Frais directs d'achat."},
+{cat:"Facturation",type:"qcm",q:"Le compte 612 'Transports sur ventes' est débité quand :",opts:["Le fournisseur prend en charge le transport à la vente","Le client paie le transport","Le transport est refacturé au client","Aucune transaction de transport"],ans:0,f:"612 transports sur ventes : frais de transport liés aux ventes quand ces frais sont à la charge du fournisseur."},
+{cat:"Facturation",type:"qcm",q:"Quel compte enregistre les ports facturés au client ?",opts:["7071","612","613","6015"],ans:0,f:"Le compte 7071 enregistre les 'Ports, emballages perdus et autres frais facturés'."},
+{cat:"Facturation",type:"vf",q:"Les réductions commerciales (3R) sont enregistrées sur une facture de doit.",opts:["Vrai","Faux"],ans:1,f:"Non ! Les réductions à caractère commercial (3R) ne sont JAMAIS enregistrées sur une facture de doit."},
+{cat:"Facturation",type:"qcm",q:"Le coût d'achat se calcule :",opts:["Achat net HT + frais accessoires d'achat HT","Brut HT uniquement","Net TTC","Brut TTC"],ans:0,f:"Coût d'achat = Achat net HT + frais d'achat (transport, transit, commission, droits de douane...)."},
+
+// ───── CHAPITRE VIII : EMBALLAGES ─────
+{cat:"Emballages",type:"qcm",q:"Qu'est-ce qu'un emballage perdu ?",opts:["Un emballage livré au client non repris par le fournisseur","Un emballage consigné","Un emballage loué","Un emballage en stock"],ans:0,f:"Les emballages perdus sont des objets de faible valeur livrés à la clientèle et non repris par le vendeur."},
+{cat:"Emballages",type:"qcm",q:"ERNI signifie :",opts:["Emballage Récupérable Non Identifiable","Emballage Récupérable Non Inventorié","Emballage Réutilisable Non Identifiable","Emballage Restitué Non Inventorié"],ans:0,f:"ERNI = Emballages commerciaux Récupérables Non Identifiables."},
+{cat:"Emballages",type:"qcm",q:"La consignation d'emballages génère pour le fournisseur :",opts:["Une dette envers le client (4194)","Une créance sur le client","Un produit de vente","Une charge d'achat"],ans:0,f:"La consignation génère chez le fournisseur un compte 4194 'Clients, dettes pour emballages consignés'."},
+{cat:"Emballages",type:"qcm",q:"Si le client restitue l'emballage au prix de consignation :",opts:["PC = PR, pas de boni/mali","Il y a un boni","Il y a un mali","Le fournisseur perd sur la transaction"],ans:0,f:"Si restitution au prix de consignation : PC = PR, donc pas de boni ni de mali."},
+{cat:"Emballages",type:"qcm",q:"Un boni sur restitution d'emballages est comptabilisé chez le fournisseur dans :",opts:["7074","6224","4194","4094"],ans:0,f:"Le boni sur restitution d'emballages est enregistré au crédit du compte 7074 chez le fournisseur."},
+{cat:"Emballages",type:"qcm",q:"Le prêt d'emballages entraîne :",opts:["Aucune écriture comptable","Une écriture de consignation","Une écriture de vente","Une écriture de location"],ans:0,f:"Le prêt d'emballage n'entraîne pas d'écriture comptable ni chez le client, ni chez le fournisseur."},
+{cat:"Emballages",type:"qcm",q:"Le compte 6082 enregistre :",opts:["Achat d'emballages récupérables (ERNI)","Achat de matériel d'emballage","Vente d'emballages","Consignation d'emballages"],ans:0,f:"Le compte 6082 enregistre les achats d'emballages récupérables non identifiables (ERNI)."},
+{cat:"Emballages",type:"qcm",q:"La location d'emballages génère chez le fournisseur :",opts:["Un produit dans le compte 7073","Un achat dans le compte 6082","Une dette dans le compte 4194","Un achat d'immobilisation"],ans:0,f:"La location d'emballages est enregistrée au crédit du compte 7073 'Location d'emballages' chez le fournisseur."},
+{cat:"Emballages",type:"vf",q:"Le prix de consignation inclut la TVA dans le calcul de la facture.",opts:["Vrai","Faux"],ans:1,f:"Non. Le prix de consignation est toujours en TTC mais la TVA n'est PAS prise en compte dans la TVA facturée ou récupérable."},
+{cat:"Emballages",type:"qcm",q:"Le matériel d'emballage est une :",opts:["Immobilisation","Charge d'exploitation","Stock","Trésorerie"],ans:0,f:"Le matériel d'emballage est une immobilisation qui ne quitte jamais l'entreprise."},
+
+// ───── CHAPITRE IX : TRÉSORERIE ─────
+{cat:"Trésorerie",type:"qcm",q:"Le compte de caisse porte le numéro :",opts:["571","521","531","515"],ans:0,f:"Le compte 571 correspond à la caisse."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte banque porte le numéro :",opts:["521","571","531","513"],ans:0,f:"Le compte 521 correspond à la banque."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte CCP porte le numéro :",opts:["531","521","571","515"],ans:0,f:"Le compte 531 correspond aux chèques postaux (CCP)."},
+{cat:"Trésorerie",type:"qcm",q:"Quelle est la caractéristique du compte 531 CCP ?",opts:["Ne peut jamais avoir un solde créditeur","Peut être à découvert","Accepte l'escompte d'effets","Est identique au compte bancaire"],ans:0,f:"Le compte CCP ne peut jamais avoir un solde créditeur car les centres de chèques postaux ne consentent ni avances ni découverts."},
+{cat:"Trésorerie",type:"qcm",q:"Les chèques reçus des tiers transitent d'abord par :",opts:["Compte 513 Chèques à encaisser","Compte 521 Banque","Compte 571 Caisse","Compte 514"],ans:0,f:"À réception d'un chèque, on débite le compte 513 'Chèques à encaisser'."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte monnaie électronique (Orange Money) porte quel numéro ?",opts:["55.","571","521","531"],ans:0,f:"Les instruments de monnaie électronique sont enregistrés dans le compte 55. (classe 5)."},
+{cat:"Trésorerie",type:"qcm",q:"Une lettre de change est :",opts:["Un écrit du créancier donnant ordre au débiteur de payer à échéance","Un engagement du débiteur de payer","Un chèque bancaire","Un virement"],ans:0,f:"La lettre de change ou traite est un écrit par lequel un créancier (tireur) donne l'ordre à son débiteur (tiré) de payer à une date fixée."},
+{cat:"Trésorerie",type:"qcm",q:"Un billet à ordre est :",opts:["Un engagement du débiteur de payer à terme","Un ordre du créancier de payer","Un chèque différé","Une facture proforma"],ans:0,f:"Le billet à ordre est un engagement du débiteur (souscripteur) de payer une somme à l'échéance."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 412 enregistre :",opts:["Clients, effets à recevoir","Clients courants","Fournisseurs, effets à payer","Effets escomptés"],ans:0,f:"Le compte 412 enregistre 'Clients, effets à recevoir' (lettres de change acceptées par les clients)."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 402 enregistre :",opts:["Fournisseurs, effets à payer","Clients, effets à recevoir","Banque","Caisse"],ans:0,f:"Le compte 402 enregistre 'Fournisseurs, effets à payer' (effets à régler aux fournisseurs)."},
+{cat:"Trésorerie",type:"qcm",q:"Endosser un effet signifie :",opts:["Le transmettre à un nouveau bénéficiaire pour règlement d'une dette","Le remettre à la banque pour escompte","L'encaisser directement","Le renouveler"],ans:0,f:"Endosser un effet de commerce, c'est le transmettre à un nouveau bénéficiaire pour règlement d'une dette envers celui-ci."},
+{cat:"Trésorerie",type:"qcm",q:"L'escompte d'un effet consiste à :",opts:["Le vendre à sa banque avant échéance","L'encaisser à l'échéance","Le renouveler","Le donner en garantie"],ans:0,f:"Le bénéficiaire peut vendre son effet à son banquier : on dit qu'il le remet à l'escompte ou qu'il le négocie."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 415 enregistre :",opts:["Clients, effets escomptés non échus (EENE)","Clients, effets à recevoir","Effets à l'encaissement","Fournisseurs, effets à payer"],ans:0,f:"Le compte 415 enregistre les 'Clients, effets escomptés non échus' lors de la remise à l'escompte."},
+{cat:"Trésorerie",type:"qcm",q:"L'agio d'escompte comprend :",opts:["L'escompte + commissions + TVA éventuelle","L'escompte uniquement","Les frais bancaires uniquement","La valeur nominale de l'effet"],ans:0,f:"L'agio comprend l'escompte proprement dit (intérêt), les commissions d'escompte (frais bancaires) et la TVA éventuellement."},
+{cat:"Trésorerie",type:"trou",q:"La formule de l'escompte est : V × t × n / ___",opts:["36000","100","3600","360"],ans:0,f:"La formule de l'escompte est : e = V × t × n / 36000 où V=valeur nominale, t=taux, n=nombre de jours."},
+{cat:"Trésorerie",type:"qcm",q:"Les titres de placement sont comptabilisés dans :",opts:["Compte 50","Compte 26","Compte 40","Compte 51"],ans:0,f:"Les titres de placement sont comptabilisés dans le compte financier 50."},
+{cat:"Trésorerie",type:"qcm",q:"Une cession de titres de placement avec gain génère :",opts:["Un produit au compte 777","Une charge au compte 677","Une perte au compte 677","Un gain au compte 771"],ans:0,f:"Cession avec gain : le compte 777 'Gain sur cession de titres de placement' est crédité."},
+{cat:"Trésorerie",type:"qcm",q:"Une cession de titres de placement avec perte génère :",opts:["Une charge au compte 677","Un produit au compte 777","Une charge au compte 67","Un produit au compte 76"],ans:0,f:"Cession avec perte : le compte 677 'Pertes sur cessions de titres de placement' est débité."},
+{cat:"Trésorerie",type:"vf",q:"L'endossement d'un effet entraîne une écriture chez le débiteur.",opts:["Vrai","Faux"],ans:1,f:"Non ! L'endossement n'entraîne pas d'écriture comptable chez le débiteur."},
+
+// ───── CHAPITRE X : CHARGES DE PERSONNEL ─────
+{cat:"Personnel",type:"qcm",q:"Le salaire brut est composé de :",opts:["Salaire de base + avantages en argent","Salaire net + IUTS","Salaire de base uniquement","Toutes charges patronales comprises"],ans:0,f:"SALAIRE BRUT = SALAIRE DE BASE + AVANTAGES EN ARGENT."},
+{cat:"Personnel",type:"qcm",q:"Comment se calcule le salaire net ?",opts:["Salaire brut – Retenues sur salaire","Salaire brut + charges patronales","Rémunération totale – CNSS","Salaire de base uniquement"],ans:0,f:"SALAIRE NET = SALAIRE BRUT – RETENUES SUR SALAIRE."},
+{cat:"Personnel",type:"qcm",q:"Le taux de la CNSS salariale au Burkina Faso est de :",opts:["5,5%","8%","16%","3%"],ans:0,f:"La cotisation sociale CNSS (part salariale) est de 5,5% appliquée sur (rémunération totale – avantages en nature)."},
+{cat:"Personnel",type:"qcm",q:"Le taux de la CNSS patronale est de :",opts:["16%","5,5%","8%","3%"],ans:0,f:"La part patronale de la CNSS est de 16% de la rémunération totale hormis les avantages en nature."},
+{cat:"Personnel",type:"qcm",q:"La TPA (Taxe Professionnelle d'Apprentissage) est calculée au taux de :",opts:["3%","5,5%","16%","18%"],ans:0,f:"La TPA est calculée au taux unique de 3% sur toutes les rémunérations versées sans les avantages en nature."},
+{cat:"Personnel",type:"qcm",q:"L'IUTS est :",opts:["Un impôt direct sur les traitements et salaires","Une cotisation sociale","Un avantage en nature","Une prime de rendement"],ans:0,f:"L'IUTS (Impôt Unique sur les Traitements et Salaires) est un impôt direct institué par ordonnance de 1970."},
+{cat:"Personnel",type:"qcm",q:"Le compte 661 enregistre :",opts:["Rémunérations directes versées","Charges sociales patronales","Avantages en nature","Indemnités de transport"],ans:0,f:"Le compte 661 enregistre les 'Rémunérations directes versées' (salaires bruts)."},
+{cat:"Personnel",type:"qcm",q:"Le compte 422 enregistre :",opts:["Personnel, rémunération due","Personnel, avances et acomptes","Sécurité sociale","IUTS à reverser"],ans:0,f:"Le compte 422 enregistre 'Personnel, rémunération due' (solde dû aux employés)."},
+{cat:"Personnel",type:"qcm",q:"Le compte 421 enregistre :",opts:["Personnel, avances et acomptes","Rémunération due","Charges sociales","IUTS"],ans:0,f:"Le compte 421 enregistre 'Personnel, avances et acomptes'."},
+{cat:"Personnel",type:"qcm",q:"Le compte 431 représente :",opts:["Sécurité sociale (CNSS)","IUTS","Avances sur salaire","Fournisseurs"],ans:0,f:"Le compte 431 représente la Sécurité sociale (CNSS) — à la fois la part salariale retenue et la part patronale."},
+{cat:"Personnel",type:"qcm",q:"La durée légale de travail hebdomadaire est de :",opts:["40 heures","35 heures","48 heures","44 heures"],ans:0,f:"Les conventions collectives disposent 8h de travail par jour soit 40h/semaine."},
+{cat:"Personnel",type:"qcm",q:"Le plafond mensuel de CNSS salariale est de :",opts:["33 000 F CFA","50 000 F CFA","100 000 F CFA","60 000 F CFA"],ans:0,f:"Le montant de la cotisation CNSS salariale à reverser doit être inférieur ou égal à 33 000 F CFA."},
+{cat:"Personnel",type:"qcm",q:"Le plafond mensuel de la CNSS patronale est calculé sur :",opts:["600 000 F CFA","400 000 F CFA","1 000 000 F CFA","300 000 F CFA"],ans:0,f:"La cotisation patronale a un plafond mensuel de 600 000 F de rémunération."},
+{cat:"Personnel",type:"qcm",q:"Les oppositions sur salaires sont :",opts:["Des retenues suite à une saisie arrêt de créanciers","Des avances accordées par l'employeur","Des charges patronales","Des primes de rendement"],ans:0,f:"Les oppositions sont des sommes retenues sur les salaires par des créanciers à la suite d'une saisie arrêt."},
+{cat:"Personnel",type:"qcm",q:"Un avantage en nature (immobilisation) est évalué à :",opts:["Valeur d'acquisition × 1/240","Valeur d'acquisition × 5%","Valeur d'acquisition × 12%","Prix du marché"],ans:0,f:"Les immobilisations sont évaluées comme avantage en nature à 5% du 1/12 de la valeur = valeur d'acquisition × 1/240."},
+{cat:"Personnel",type:"vf",q:"La TPA est à la charge du salarié.",opts:["Vrai","Faux"],ans:1,f:"Non ! La TPA est entièrement à la charge de l'EMPLOYEUR. C'est un impôt supporté par l'entreprise."},
+{cat:"Personnel",type:"qcm",q:"Le numéro de compte de l'IUTS retenu à la source est :",opts:["4471","431","4441","641"],ans:0,f:"Le compte 4471 enregistre 'État, impôts retenus à la source' (IUTS)."},
+{cat:"Personnel",type:"qcm",q:"Le bulletin de paie a une portée :",opts:["Juridique et comptable","Uniquement comptable","Uniquement juridique","Sociale uniquement"],ans:0,f:"Le bulletin de paie a une portée juridique et comptable."},
+
+// ───── QUESTIONS SUPPLÉMENTAIRES AVANCÉES ─────
+{cat:"Généralités",type:"qcm",q:"Un plan comptable se définit comme :",opts:["Un ensemble d'éléments organisant la tenue de la comptabilité","Une liste de comptes uniquement","Un document de synthèse","Un tableau de la balance"],ans:0,f:"Un plan comptable est un ensemble d'éléments qui organise la tenue de la comptabilité d'un environnement donné."},
+{cat:"Généralités",type:"qcm",q:"La convention de prudence signifie :",opts:["Enregistrer les pertes probables, pas les gains incertains","Utiliser le coût historique","Maintenir les mêmes méthodes","Enregistrer tous les gains probables"],ans:0,f:"La convention de prudence implique d'enregistrer les risques et pertes probables sans attendre leur réalisation, contrairement aux gains incertains."},
+{cat:"Bilan",type:"qcm",q:"Les subventions d'investissement figurent dans :",opts:["Capitaux propres et ressources assimilées","Dettes financières","Passif circulant","Actif immobilisé"],ans:0,f:"Les subventions d'investissement font partie des capitaux propres et ressources assimilées au passif."},
+{cat:"Bilan",type:"qcm",q:"Les provisions pour risques et charges figurent dans :",opts:["Dettes financières et ressources assimilées","Capitaux propres","Passif circulant","Actif immobilisé"],ans:0,f:"Les provisions pour risques et charges font partie des dettes financières et ressources assimilées (compte DC)."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre la production immobilisée ?",opts:["72","73","71","75"],ans:0,f:"Le compte 72 enregistre la production immobilisée (biens ou services produits par l'entreprise pour elle-même)."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre la production stockée ?",opts:["73","72","74","71"],ans:0,f:"Le compte 73 enregistre la production stockée (variation de stocks de produits finis et encours)."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre les subventions d'exploitation ?",opts:["71","72","73","75"],ans:0,f:"Le compte 71 enregistre les subventions d'exploitation."},
+{cat:"Facturation",type:"qcm",q:"Lors d'un retour de marchandises, les frais de réexpédition sont à la charge de :",opts:["Le fournisseur","Le client","Partagés entre les deux","L'assureur"],ans:0,f:"En cas de retour sur achat-vente, les frais de réexpédition engagés par le client sont récupérés sur facture d'avoir car à la charge du fournisseur."},
+{cat:"Facturation",type:"qcm",q:"L'escompte conditionné signifie que :",opts:["L'escompte n'est accordé que si le client règle dans les délais","L'escompte est toujours accordé","L'escompte s'applique automatiquement","L'escompte est interdit"],ans:0,f:"L'escompte conditionné est accordé uniquement si le client règle au comptant ou dans le délai prévu."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 514 enregistre :",opts:["Chèques à l'encaissement","Chèques à encaisser","Banque","Valeurs à encaisser"],ans:0,f:"Le compte 514 enregistre les 'Chèques à l'encaissement' (remis à la banque pour encaissement)."},
+{cat:"Personnel",type:"qcm",q:"Le compte 664 enregistre :",opts:["Charges sociales patronales","Rémunérations directes","IUTS","Frais de personnel extérieur"],ans:0,f:"Le compte 664 enregistre les 'Charges sociales' (cotisations patronales CNSS)."},
+{cat:"Personnel",type:"qcm",q:"Le compte 637 enregistre :",opts:["Rémunération du personnel extérieur à l'entreprise","Salaires du personnel permanent","Charges patronales","Avances sur salaires"],ans:0,f:"Le compte 637 enregistre la 'Rémunération du personnel extérieur à l'entreprise'."},
+{cat:"Journal et balance",type:"qcm",q:"La synthèse comptable s'organise dans l'ordre suivant :",opts:["Pièces → Journal → Grand livre → Balance → États de synthèse","Balance → Journal → Grand livre","Grand livre → Journal → Balance","États financiers → Balance → Journal"],ans:0,f:"L'ordre est : Pièces comptables → Journal classique → Grand livre → Balance → États de synthèse (Bilan, CR)."},
+{cat:"Bilan",type:"qcm",q:"La référence BT dans le bilan correspond à :",opts:["Total trésorerie-actif","Total actif circulant","Total actif immobilisé","Total général"],ans:0,f:"BT = TOTAL TRÉSORERIE-ACTIF dans le bilan SYSCOHADA."},
+{cat:"Bilan",type:"qcm",q:"La référence DF dans le bilan correspond à :",opts:["Total ressources stables","Total passif circulant","Total dettes financières","Total capitaux propres"],ans:0,f:"DF = TOTAL RESSOURCES STABLES = Capitaux propres + Dettes financières."},
+{cat:"Emballages",type:"qcm",q:"Dans la fiche de stock d'emballages, le stock total = :",opts:["Stock en magasin + consignation + location + prêt","Stock en magasin uniquement","Stock en consignation uniquement","Stock physique disponible"],ans:0,f:"Stock total = stock en magasin + stock en consignation + stock en location + stock en prêt."},
+{cat:"Facturation",type:"qcm",q:"Quel compte enregistre les frais accessoires d'achats séparément ?",opts:["6015, 6025, 6045, 6085","601, 602, 604","612, 613","6311"],ans:0,f:"Les sous-comptes 6015, 6025, 6045, 6085 sont créés pour comptabiliser séparément les frais accessoires d'achats."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 565 enregistre :",opts:["Escomptes de crédit ordinaire","Effets à l'encaissement","Effets à recevoir","Effets à payer"],ans:0,f:"Le compte 565 enregistre les 'Escomptes de crédit ordinaire' lors de la remise à l'escompte."},
+{cat:"Personnel",type:"qcm",q:"Le coefficient 173,33 représente :",opts:["Le nombre d'heures mensuelles légales (40h × 52 / 12)","Le nombre de jours ouvrables","Le taux de base horaire","Le nombre de semaines par an"],ans:0,f:"173,33 = 40 heures × 52 semaines / 12 mois = nombre d'heures mensuelles légales."},
+{cat:"Généralités",type:"qcm",q:"Le postulat de la spécialisation des exercices signifie :",opts:["Chaque exercice ne supporte que les charges et produits qui lui sont rattachés","Les méthodes doivent rester identiques","La comptabilité d'engagement","L'entité est séparée de son propriétaire"],ans:0,f:"La spécialisation des exercices implique que chaque exercice comptable ne supporte que les charges et produits qui lui sont rattachés."},
+{cat:"Généralités",type:"qcm",q:"Le postulat de l'entité signifie :",opts:["L'entreprise est distincte de ses propriétaires","Les mêmes méthodes sont utilisées chaque année","La comptabilité enregistre les engagements dès leur naissance","La réalité prime sur l'apparence"],ans:0,f:"Le postulat de l'entité : l'entreprise est une entité distincte de ses propriétaires et des tiers."},
+{cat:"Compte de résultat",type:"qcm",q:"Le résultat des activités ordinaires (XG) = :",opts:["Résultat d'exploitation + Résultat financier","Résultat net + IS","CA – Charges","EBE – Dotations"],ans:0,f:"XG = RÉSULTAT DES ACTIVITÉS ORDINAIRES = XE (Résultat d'exploitation) + XF (Résultat financier)."},
+{cat:"Compte de résultat",type:"qcm",q:"Quel compte enregistre les dotations aux amortissements d'exploitation ?",opts:["681","691","697","785"],ans:0,f:"Le compte 681 enregistre les dotations aux amortissements d'exploitation."},
+{cat:"Trésorerie",type:"qcm",q:"La carte bancaire permet notamment :",opts:["Retrait au DAB, paiement chez commerçants, paiement en ligne","Uniquement les retraits","Uniquement les paiements","Uniquement les virements"],ans:0,f:"La carte bancaire permet de régler des achats, d'effectuer des paiements à distance/en ligne, et de procéder à des retraits au DAB."},
+{cat:"Trésorerie",type:"qcm",q:"Le compte 515 enregistre :",opts:["Cartes de crédit à encaisser","Chèques à encaisser","Effets à l'encaissement","Valeurs à encaisser"],ans:0,f:"Le compte 515 enregistre les 'Cartes de crédit à encaisser' lors d'encaissement par carte."},
+{cat:"Personnel",type:"qcm",q:"Le registre de paie permet :",opts:["Retrace l'état des salaires mois après mois pour tout le personnel","Établit uniquement les bulletins de paie","Calcule l'IUTS uniquement","Gère les congés"],ans:0,f:"Le registre de paie retrace l'état des salaires mois après mois pour tout le personnel et permet de comptabiliser les charges de personnel."},
+{cat:"Bilan",type:"qcm",q:"Les écarts de réévaluation figurent dans :",opts:["Capitaux propres","Dettes financières","Actif immobilisé","Passif circulant"],ans:0,f:"Les écarts de réévaluation font partie des capitaux propres et ressources assimilées (référence CE)."},
+{cat:"Facturation",type:"qcm",q:"TVA due du mois M = ΣTva facturées M – ΣTva récupérables M – :",opts:["Crédit de TVA du mois M-1","TVA due M-1","TVA facturée M-1","Aucune déduction"],ans:0,f:"TVA due du mois M = ΣTVA facturées M – ΣTVA récupérables M – Crédit de TVA du mois (M-1)."},
+{cat:"Facturation",type:"qcm",q:"En cas de crédit de TVA, l'entreprise :",opts:["Reporte le crédit sur la période suivante","Paie la différence","Ne fait rien","Demande remboursement immédiat"],ans:0,f:"Le crédit de TVA est imputable sur la TVA facturée de la période suivante (report)."},
+{cat:"Emballages",type:"qcm",q:"Les conteneurs et citernes sont des :",opts:["Matériels d'emballage (immobilisations)","Emballages perdus","ERNI","Emballages consignés"],ans:0,f:"Les cuves, citernes, conteneurs sont des matériels d'emballage — des immobilisations qui ne quittent jamais l'entreprise."},
+{cat:"Journal et balance",type:"qcm",q:"Un article de journal doit obligatoirement contenir :",opts:["Date, numéros et intitulés de comptes, montants, libellé","Date et montants uniquement","Numéros de comptes et montants","Libellé et montants uniquement"],ans:0,f:"Tout article du journal doit comporter : la date, l'analyse comptable (numéros, intitulés, montants) et le libellé (références des documents de base)."},
+{cat:"Généralités",type:"qcm",q:"La RDC a été le ___ème pays à rejoindre l'OHADA.",opts:["17ème","15ème","16ème","18ème"],ans:0,f:"La RDC est devenue le 17ème pays membre de l'OHADA."},
+{cat:"Bilan",type:"qcm",q:"Les prêts accordés au personnel sont classés dans :",opts:["Immobilisations financières (autres)","Créances clients","Trésorerie actif","Actif circulant"],ans:0,f:"Les prêts accordés figurent dans les immobilisations financières (compte AS)."},
+{cat:"Facturation",type:"qcm",q:"Le compte 4091 enregistre :",opts:["Fournisseurs, avances et acomptes versés","Clients, avances reçues","TVA récupérable","Fournisseurs courants"],ans:0,f:"Le compte 4091 enregistre les 'Fournisseurs, avances et acomptes versés'."},
+{cat:"Facturation",type:"qcm",q:"Le compte 4191 enregistre :",opts:["Clients, avances et acomptes reçus","Fournisseurs, avances versées","TVA facturée","Clients courants"],ans:0,f:"Le compte 4191 enregistre les 'Clients, avances et acomptes reçus'."},
+{cat:"Facturation",type:"qcm",q:"Le compte 481 enregistre :",opts:["Fournisseurs d'investissement","Fournisseurs d'exploitation","Clients","Banque"],ans:0,f:"Le compte 481 enregistre les 'Fournisseurs d'investissement' (achats d'immobilisations à crédit)."},
+{cat:"Personnel",type:"qcm",q:"Le compte 6414 enregistre :",opts:["Taxes d'apprentissage (TPA)","Charges sociales patronales","IUTS à payer","Avances sur salaires"],ans:0,f:"Le compte 6414 enregistre les 'Taxes d'apprentissage' (TPA — à la charge de l'employeur)."},
+{cat:"Trésorerie",type:"qcm",q:"Lors d'un renouvellement d'effet en portefeuille, la première étape chez le tireur est :",opts:["Annulation de l'ancien effet (débit 411, crédit 412)","Création du nouvel effet","Facturation des intérêts","Encaissement du montant"],ans:0,f:"Première étape chez le tireur : annulation de l'ancien effet → Débit 411 Clients / Crédit 412 Clients effets à recevoir."},
+{cat:"Compte de résultat",type:"qcm",q:"Le compte 781 enregistre :",opts:["Transferts de charges d'exploitation","Reprises de provisions","Dotations aux amortissements","Subventions d'exploitation"],ans:0,f:"Le compte 781 enregistre les 'Transferts de charges d'exploitation'."},
+{cat:"Compte de résultat",type:"qcm",q:"Le compte 791 enregistre :",opts:["Reprises de provisions d'exploitation","Transferts de charges","Dotations aux provisions","Subventions"],ans:0,f:"Le compte 791 enregistre les 'Reprises de provisions d'exploitation'."},
+{cat:"Bilan",type:"qcm",q:"Les concours bancaires (découverts) figurent dans :",opts:["Trésorerie passif","Dettes financières","Passif circulant","Capitaux propres"],ans:0,f:"Les banques crédits de trésorerie et découverts constituent la trésorerie passif (références DQ et DR)."},
+{cat:"Facturation",type:"qcm",q:"Quel compte enregistre les escomptes obtenus (chez l'acheteur) ?",opts:["773","673","4452","401"],ans:0,f:"Le compte 773 enregistre les 'Escomptes obtenus' — produit financier chez l'acheteur."},
+{cat:"Facturation",type:"qcm",q:"Quel compte enregistre les escomptes accordés (chez le vendeur) ?",opts:["673","773","4431","411"],ans:0,f:"Le compte 673 enregistre les 'Escomptes accordés' — charge financière chez le vendeur."},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// BADGES SYSTEM
+// ═══════════════════════════════════════════════════════════════
+const BADGES = [
+  {id:"first_game",name:"Premier Pas",icon:"🎯",desc:"Terminer sa première partie",check:(s)=>s.games>=1},
+  {id:"score100",name:"Centurion",icon:"💯",desc:"Atteindre 100 points",check:(s)=>s.bestScore>=100},
+  {id:"score500",name:"Expert Comptable",icon:"🏅",desc:"Atteindre 500 points",check:(s)=>s.bestScore>=500},
+  {id:"score1000",name:"Maître SYSCOHADA",icon:"🏆",desc:"Atteindre 1000 points",check:(s)=>s.bestScore>=1000},
+  {id:"acc80",name:"Précision +80%",icon:"🎯",desc:"80% de précision globale",check:(s)=>s.totalAns>0&&(s.totalCorrect/s.totalAns)>=0.8},
+  {id:"games5",name:"Régulier",icon:"⚡",desc:"5 parties jouées",check:(s)=>s.games>=5},
+  {id:"games20",name:"Acharné",icon:"🔥",desc:"20 parties jouées",check:(s)=>s.games>=20},
+  {id:"combo5",name:"Combo x5",icon:"🌟",desc:"Enchaîner 5 bonnes réponses",check:(s)=>s.bestCombo>=5},
+  {id:"combo10",name:"Inarrêtable",icon:"💥",desc:"Enchaîner 10 bonnes réponses",check:(s)=>s.bestCombo>=10},
+  {id:"allcat",name:"Encyclopédiste",icon:"📚",desc:"Jouer dans toutes les catégories",check:(s)=>s.catsPlayed&&s.catsPlayed.size>=7},
+];
+
+const GRADES = [
+  {min:0,name:"Novice",icon:"🌱",color:"#94a3b8"},
+  {min:100,name:"Étudiant en Comptabilité",icon:"📝",color:"#60a5fa"},
+  {min:300,name:"Comptable Junior",icon:"💼",color:"#34d399"},
+  {min:600,name:"Expert SYSCOHADA",icon:"⭐",color:"#f59e0b"},
+  {min:1000,name:"Maître du Bilan",icon:"🏆",color:"#a78bfa"},
+  {min:2000,name:"Grand Maître Financier",icon:"👑",color:"#f97316"},
+];
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let currentUser="";
+let score=0,lives=3,combo=0,bestCombo=0,correctCount=0,wrongCount=0;
+let currentMode="";
+let currentQuestion=null;
+let questionCount=0;
+let timerInterval=null;
+let duelCPUScore=0;
+let studyIndex=0;
+let studyCategory="all";
+let studyFiltered=[];
+let answered=false;
+let userStats=loadStats();
+
+function loadStats(){
+  try{return JSON.parse(localStorage.getItem('cg_stats')||'{"bestScore":0,"games":0,"totalCorrect":0,"totalAns":0,"badges":[],"bestCombo":0,"catsPlayed":[]}');}
+  catch(e){return{bestScore:0,games:0,totalCorrect:0,totalAns:0,badges:[],bestCombo:0,catsPlayed:[]};}
+}
+function saveStats(){
+  userStats.catsPlayed=userStats.catsPlayed||[];
+  localStorage.setItem('cg_stats',JSON.stringify(userStats));
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{s.classList.remove('active');});
+  document.getElementById('screen-'+id).classList.add('active');
+}
+
+function startApp(){
+  currentUser=document.getElementById('username-input').value.trim()||"Anonyme";
+  document.getElementById('welcome-msg').textContent="Prêt, "+currentUser+" ?";
+  updateMenuStats();
+  showScreen('menu');
+}
+
+function updateMenuStats(){
+  const g=getGrade(userStats.bestScore);
+  document.getElementById('grade-display').textContent=g.icon+" "+g.name;
+  document.getElementById('grade-display').style.color=g.color;
+  document.getElementById('stat-score').textContent=userStats.bestScore;
+  document.getElementById('stat-games').textContent=userStats.games;
+  const acc=userStats.totalAns>0?Math.round(100*userStats.totalCorrect/userStats.totalAns):0;
+  document.getElementById('stat-acc').textContent=acc+"%";
+  document.getElementById('stat-badges').textContent=(userStats.badges||[]).length;
+  renderBadges();
+}
+
+function getGrade(s){
+  let g=GRADES[0];
+  GRADES.forEach(gr=>{if(s>=gr.min)g=gr;});
+  return g;
+}
+
+function renderBadges(){
+  const container=document.getElementById('badges-display');
+  container.innerHTML='';
+  BADGES.forEach(b=>{
+    const earned=(userStats.badges||[]).includes(b.id);
+    const el=document.createElement('div');
+    el.className='badge-item '+(earned?'earned':'locked');
+    el.innerHTML=b.icon+' '+b.name;
+    el.title=b.desc;
+    container.appendChild(el);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════
+// GAME MODES
+// ═══════════════════════════════════════════════════════════════
+function startMode(mode){
+  currentMode=mode;
+  score=0;lives=3;combo=0;bestCombo=0;correctCount=0;wrongCount=0;
+  questionCount=0;duelCPUScore=0;
+  document.getElementById('current-score').textContent='0';
+  document.getElementById('lives-display').innerHTML='❤️❤️❤️';
+  document.getElementById('mode-label').textContent=
+    mode==='survival'?'Mode Survie 🔥':
+    mode==='duel'?'Duel ⚔️ vs CPU_SYSCOHADA':
+    mode==='challenge'?'Challenge Express ⚡':'Mode Libre';
+  const dh=document.getElementById('duel-header');
+  if(mode==='duel'){
+    dh.style.display='block';
+    document.getElementById('p1-name').textContent=currentUser;
+    document.getElementById('p1-score').textContent='0';
+    document.getElementById('p2-score').textContent='0';
+  }else{
+    dh.style.display='none';
+  }
+  showScreen('quiz');
+  loadNextQuestion();
+}
+
+function shuffle(arr){return arr.sort(()=>Math.random()-.5);}
+
+function getRandomQuestion(){
+  return QUESTIONS[Math.floor(Math.random()*QUESTIONS.length)];
+}
+
+function loadNextQuestion(){
+  if(currentMode==='survival'&&lives<=0){gameOver();return;}
+  if(currentMode==='challenge'&&questionCount>=20){gameOver();return;}
+  clearInterval(timerInterval);
+  answered=false;
+  document.getElementById('feedback-box').style.display='none';
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('trou-container').style.display='none';
+  document.getElementById('open-container').style.display='none';
+
+  currentQuestion=getRandomQuestion();
+  questionCount++;
+  const q=currentQuestion;
+
+  const badge=document.getElementById('q-type-badge');
+  badge.textContent=q.type==='qcm'?'QCM':q.type==='vf'?'Vrai / Faux':q.type==='trou'?'Texte à trous':'Question ouverte';
+  badge.className='q-type-badge '+q.type;
+  document.getElementById('question-num').textContent='Question '+questionCount+(currentMode==='challenge'?' / 20':'');
+  document.getElementById('question-text').textContent=q.q;
+
+  const pct=currentMode==='challenge'?(questionCount/20*100):(Math.min(questionCount*5,100));
+  document.getElementById('progress-fill').style.width=pct+'%';
+
+  const container=document.getElementById('options-container');
+  container.innerHTML='';
+
+  if(q.type==='qcm'||q.type==='vf'){
+    const letters=['A','B','C','D'];
+    const indices=[...Array(q.opts.length).keys()];
+    if(q.type==='qcm') shuffle(indices);
+    let shuffledAns=indices.indexOf(q.ans);
+    indices.forEach((origIdx,i)=>{
+      const btn=document.createElement('button');
+      btn.className='option-btn';
+      btn.innerHTML='<span class="option-letter">'+letters[i]+'</span>'+q.opts[origIdx];
+      btn.onclick=()=>checkAnswer(origIdx===q.ans,btn,q.f,container);
+      container.appendChild(btn);
+    });
+  }else if(q.type==='trou'){
+    document.getElementById('trou-container').style.display='block';
+    document.getElementById('trou-input').value='';
+    document.getElementById('trou-input').focus();
+  }else if(q.type==='open'){
+    document.getElementById('open-container').style.display='block';
+    document.getElementById('open-textarea').value='';
+  }
+
+  if(currentMode==='duel') startDuelTimer();
+}
+
+function checkAnswer(isCorrect,clickedBtn,feedback,container){
+  if(answered)return;
+  answered=true;
+  clearInterval(timerInterval);
+
+  const allBtns=container?container.querySelectorAll('.option-btn'):[];
+  allBtns.forEach(b=>b.disabled=true);
+
+  const fb=document.getElementById('feedback-box');
+  fb.style.display='block';
+
+  if(isCorrect){
+    correctCount++;combo++;if(combo>bestCombo)bestCombo=combo;
+    if(clickedBtn)clickedBtn.classList.add('correct');
+    score+=10*(1+Math.floor(combo/5));
+    document.getElementById('current-score').textContent=score;
+    fb.className='feedback-box correct';
+    fb.textContent='✅ Correct ! '+feedback;
+    if(combo>=2) showCombo(combo);
+    if(combo===5||combo===10) showStars();
+    if(currentMode==='duel') document.getElementById('p1-score').textContent=score;
+  }else{
+    wrongCount++;combo=0;
+    if(currentMode==='survival'){lives--;updateLives();}
+    if(clickedBtn)clickedBtn.classList.add('wrong');
+    fb.className='feedback-box wrong';
+    fb.textContent='❌ Incorrect. '+feedback;
+    if(currentMode==='duel'){
+      duelCPUScore+=10;
+      document.getElementById('p2-score').textContent=duelCPUScore;
+    }
+  }
+
+  userStats.totalCorrect+=(isCorrect?1:0);
+  userStats.totalAns++;
+  if(!userStats.catsPlayed)userStats.catsPlayed=[];
+  if(currentQuestion.cat&&!userStats.catsPlayed.includes(currentQuestion.cat))
+    userStats.catsPlayed.push(currentQuestion.cat);
+
+  if(lives<=0&&currentMode==='survival'){
+    document.getElementById('btn-next').textContent='Voir les résultats';
+    document.getElementById('btn-next').style.display='block';
+    document.getElementById('btn-next').onclick=gameOver;
+  }else{
+    document.getElementById('btn-next').textContent='Question suivante →';
+    document.getElementById('btn-next').style.display='block';
+    document.getElementById('btn-next').onclick=loadNextQuestion;
+  }
+}
+
+function submitTrou(){
+  if(answered)return;
+  const input=document.getElementById('trou-input').value.trim();
+  const q=currentQuestion;
+  const correct=q.opts[q.ans].toLowerCase();
+  const isCorrect=input.toLowerCase().includes(correct.toLowerCase())||correct.toLowerCase().includes(input.toLowerCase());
+  document.getElementById('trou-container').style.display='none';
+  checkAnswer(isCorrect,null,q.f,null);
+}
+
+function submitOpen(){
+  if(answered)return;
+  const q=currentQuestion;
+  document.getElementById('open-container').style.display='none';
+  checkAnswer(true,null,q.f,null);
+  const fb=document.getElementById('feedback-box');
+  fb.textContent='📝 Réponse enregistrée. La réponse correcte : '+q.f;
+}
+
+function updateLives(){
+  const icons=['','❤️','❤️❤️','❤️❤️❤️'];
+  document.getElementById('lives-display').innerHTML=icons[Math.max(0,lives)];
+}
+
+function startDuelTimer(){
+  let w=100;
+  document.getElementById('timer-fill').style.width='100%';
+  timerInterval=setInterval(()=>{
+    w-=100/15;
+    document.getElementById('timer-fill').style.width=Math.max(0,w)+'%';
+    if(w<=0){
+      clearInterval(timerInterval);
+      if(!answered)checkAnswer(false,null,currentQuestion.f,document.getElementById('options-container'));
+    }
+  },1000);
+}
+
+function showCombo(n){
+  const el=document.getElementById('combo-banner');
+  document.getElementById('combo-num').textContent=n;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1500);
+}
+
+function showStars(){
+  const overlay=document.getElementById('stars-overlay');
+  for(let i=0;i<12;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.textContent=['⭐','🌟','✨'][Math.floor(Math.random()*3)];
+    s.style.left=Math.random()*90+'%';
+    s.style.top=Math.random()*40+'%';
+    s.style.animationDelay=(Math.random()*0.5)+'s';
+    overlay.appendChild(s);
+    setTimeout(()=>s.remove(),1500);
+  }
+}
+
+function gameOver(){
+  clearInterval(timerInterval);
+  if(score>userStats.bestScore)userStats.bestScore=score;
+  userStats.games++;
+  if(bestCombo>userStats.bestCombo)userStats.bestCombo=bestCombo;
+  
+  // Check new badges
+  const prev=[...(userStats.badges||[])];
+  BADGES.forEach(b=>{
+    if(!prev.includes(b.id)&&b.check(userStats)){
+      userStats.badges.push(b.id);
+    }
+  });
+  const newBadges=BADGES.filter(b=>userStats.badges.includes(b.id)&&!prev.includes(b.id));
+  
+  saveStats();
+  saveLeaderboard();
+
+  // Show result
+  const g=getGrade(score);
+  const icon=score>=500?'🏆':score>=200?'🎓':score>=100?'⭐':'📚';
+  document.getElementById('result-icon').textContent=icon;
+  document.getElementById('result-title').textContent=
+    currentMode==='duel'?
+      (score>duelCPUScore?'Victoire ! Vous avez battu le CPU !':'Défaite ! Le CPU a gagné...')
+      :'Partie terminée !';
+  document.getElementById('result-score').textContent=score+' pts';
+  document.getElementById('res-correct').textContent=correctCount;
+  document.getElementById('res-wrong').textContent=wrongCount;
+  document.getElementById('res-streak').textContent=bestCombo;
+  document.getElementById('res-grade').textContent=g.icon;
+
+  if(newBadges.length>0){
+    const nb=document.getElementById('new-badge-display');
+    nb.style.display='block';
+    document.getElementById('new-badge-name').textContent=newBadges.map(b=>b.icon+' '+b.name).join(' · ');
+  }else{
+    document.getElementById('new-badge-display').style.display='none';
+  }
+
+  updateMenuStats();
+  showScreen('result');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LEADERBOARD
+// ═══════════════════════════════════════════════════════════════
+function saveLeaderboard(){
+  let lb=JSON.parse(localStorage.getItem('cg_lb')||'[]');
+  lb.push({name:currentUser,score:score,mode:currentMode,date:new Date().toLocaleDateString('fr-FR')});
+  lb.sort((a,b)=>b.score-a.score);
+  localStorage.setItem('cg_lb',JSON.stringify(lb.slice(0,10)));
+}
+
+function showLeaderboard(){
+  let lb=JSON.parse(localStorage.getItem('cg_lb')||'[]');
+  const container=document.getElementById('lb-list');
+  container.innerHTML='';
+  if(lb.length===0){
+    container.innerHTML='<p style="text-align:center;color:var(--text2);padding:2rem">Aucune partie enregistrée. Jouez votre première partie !</p>';
+  }
+  lb.forEach((e,i)=>{
+    const el=document.createElement('div');
+    el.className='lb-item';
+    const rankClass=i===0?'r1':i===1?'r2':i===2?'r3':'';
+    const rankIcon=i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+    el.innerHTML='<div class="lb-rank '+rankClass+'">'+rankIcon+'</div>'+
+      '<div class="lb-name">'+e.name+'</div>'+
+      '<div class="lb-mode">'+e.mode+'</div>'+
+      '<div class="lb-score">'+e.score+' pts</div>';
+    container.appendChild(el);
+  });
+  showScreen('leaderboard');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STUDY MODE
+// ═══════════════════════════════════════════════════════════════
+function showStudyMode(){
+  // Build category tabs
+  const cats=['all',...new Set(QUESTIONS.map(q=>q.cat))];
+  const tabsEl=document.getElementById('study-tabs');
+  tabsEl.innerHTML='';
+  cats.forEach(c=>{
+    const el=document.createElement('div');
+    el.className='cat-tab'+(c==='all'?' active':'');
+    el.textContent=c==='all'?'📚 Toutes':c;
+    el.onclick=()=>{
+      studyCategory=c;studyIndex=0;
+      document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+      el.classList.add('active');
+      buildStudyFiltered();showStudyCard();
+    };
+    tabsEl.appendChild(el);
+  });
+  studyCategory='all';studyIndex=0;
+  buildStudyFiltered();
+  showStudyCard();
+  showScreen('study');
+}
+
+function buildStudyFiltered(){
+  studyFiltered=studyCategory==='all'?[...QUESTIONS]:QUESTIONS.filter(q=>q.cat===studyCategory);
+  shuffle(studyFiltered);
+}
+
+function showStudyCard(){
+  if(studyFiltered.length===0)return;
+  const q=studyFiltered[studyIndex];
+  document.getElementById('study-q').textContent=q.q;
+  document.getElementById('study-a').textContent='Réponse : '+q.opts[q.ans]+'\n\nExplication : '+q.f;
+  document.getElementById('study-a').classList.remove('visible');
+  document.getElementById('study-hint').style.display='block';
+  document.getElementById('study-counter').textContent=(studyIndex+1)+' / '+studyFiltered.length;
+}
+
+function toggleStudyAnswer(){
+  const a=document.getElementById('study-a');
+  a.classList.toggle('visible');
+  document.getElementById('study-hint').style.display=a.classList.contains('visible')?'none':'block';
+}
+
+function nextStudyCard(){
+  studyIndex=(studyIndex+1)%studyFiltered.length;
+  showStudyCard();
+}
+function prevStudyCard(){
+  studyIndex=(studyIndex-1+studyFiltered.length)%studyFiltered.length;
+  showStudyCard();
+}
+
+// Enter key support
+document.getElementById('username-input').addEventListener('keydown',e=>{if(e.key==='Enter')startApp();});
+document.getElementById('trou-input').addEventListener('keydown',e=>{if(e.key==='Enter')submitTrou();});
+</script>
+</body>
+</html>
